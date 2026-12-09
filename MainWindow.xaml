@@ -1,0 +1,85 @@
+<Window x:Class="MoniteurPC.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Moniteur PC" Height="600" Width="520"
+        WindowStartupLocation="CenterScreen">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="20">
+            <TextBlock Text="Moniteur PC" FontSize="26" FontWeight="Bold" Margin="0,0,0,4" />
+            <TextBlock Text="Températures et utilisation du CPU, du GPU et de la RAM, mises à jour toutes les secondes."
+                       TextWrapping="Wrap" Foreground="Gray" Margin="0,0,0,16" />
+
+            <!-- CPU -->
+            <GroupBox Header="Processeur (CPU)" Margin="0,0,0,12" Padding="10">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Utilisation : " FontWeight="SemiBold" Width="150" />
+                        <TextBlock x:Name="TxtCpuUtilisation" Text="—" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                        <TextBlock Text="Température : " FontWeight="SemiBold" Width="150" />
+                        <TextBlock x:Name="TxtCpuTemperature" Text="—" />
+                    </StackPanel>
+                </StackPanel>
+            </GroupBox>
+
+            <!-- GPU -->
+            <GroupBox Header="Carte graphique (GPU)" Margin="0,0,0,12" Padding="10">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Utilisation : " FontWeight="SemiBold" Width="150" />
+                        <TextBlock x:Name="TxtGpuUtilisation" Text="—" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                        <TextBlock Text="Température : " FontWeight="SemiBold" Width="150" />
+                        <TextBlock x:Name="TxtGpuTemperature" Text="—" />
+                    </StackPanel>
+                </StackPanel>
+            </GroupBox>
+
+            <!-- RAM -->
+            <GroupBox Header="Mémoire vive (RAM)" Margin="0,0,0,12" Padding="10">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Utilisée : " FontWeight="SemiBold" Width="150" />
+                        <TextBlock x:Name="TxtRamUtilisee" Text="—" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                        <TextBlock Text="Utilisation : " FontWeight="SemiBold" Width="150" />
+                        <TextBlock x:Name="TxtRamPourcentage" Text="—" />
+                    </StackPanel>
+                </StackPanel>
+            </GroupBox>
+
+            <!-- Graphique : utilisation CPU et GPU sur les 60 dernières secondes -->
+            <GroupBox Header="Graphique — utilisation dans le temps" Margin="0,0,0,12" Padding="10">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                        <TextBlock Text="■ CPU" Foreground="#2563EB" FontWeight="SemiBold" Margin="0,0,16,0" />
+                        <TextBlock Text="■ GPU" Foreground="#EA580C" FontWeight="SemiBold" />
+                        <TextBlock Text="  (60 dernières secondes)" Foreground="Gray" Margin="8,0,0,0" />
+                    </StackPanel>
+                    <!-- Le Canvas est la zone de dessin : la courbe est tracée
+                         en code, point par point, dans MainWindow.xaml.cs. -->
+                    <Canvas x:Name="CanvasGraphique" Width="460" Height="120" Background="#F5F5F5">
+                        <!-- Repère à 50 % -->
+                        <Line X1="0" Y1="60" X2="460" Y2="60" Stroke="#DDDDDD" StrokeThickness="1" />
+                        <!-- Courbe CPU (bleue) et courbe GPU (orange).
+                             Leurs points sont remplis à chaque seconde. -->
+                        <Polyline x:Name="CourbeCpu" Stroke="#2563EB" StrokeThickness="2" />
+                        <Polyline x:Name="CourbeGpu" Stroke="#EA580C" StrokeThickness="2" />
+                    </Canvas>
+                    <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                        <TextBlock Text="0 %" Foreground="Gray" />
+                        <TextBlock Text="50 %" Foreground="Gray" Margin="200,0,0,0" />
+                        <TextBlock Text="100 %" Foreground="Gray" Margin="180,0,0,0" />
+                    </StackPanel>
+                </StackPanel>
+            </GroupBox>
+
+            <TextBlock x:Name="TxtDerniereMaj" Text="Dernière mise à jour : —" Foreground="Gray" />
+            <TextBlock x:Name="TxtStatut" Text="Lancez l'application en administrateur pour voir plus de capteurs."
+                       TextWrapping="Wrap" Foreground="Gray" Margin="0,6,0,0" />
+        </StackPanel>
+    </ScrollViewer>
+</Window>

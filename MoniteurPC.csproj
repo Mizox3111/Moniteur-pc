@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>MoniteurPC</RootNamespace>
+    <AssemblyName>MoniteurPC</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- LibreHardwareMonitorLib : dernière version stable vérifiée sur NuGet le 9 décembre 2026 : 0.9.6 (14 février 2026).
+         Les versions 0.9.7-pre... sont des pré-versions, on ne les utilise pas ici. -->
+    <PackageReference Include="LibreHardwareMonitorLib" Version="0.9.6" />
+  </ItemGroup>
+
+</Project>
